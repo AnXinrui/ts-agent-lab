@@ -1,0 +1,22 @@
+{
+  "name": "ts-agent-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "地道 TypeScript 智能体渐进教学工程（核心 12 步 + CLI + 三栏交互教学页 + Markdown 文档）",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "cli": "node dist/cli.js",
+    "web": "node dist/server.js",
+    "start": "npm run build && npm run web",
+    "pages": "node scripts/build-pages.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

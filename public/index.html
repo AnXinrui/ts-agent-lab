@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TS Agent Lab · 12 步现代 TypeScript 智能体教学台</title>
+  <style>
+    :root {
+      --bg-base: #f6f7f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8f9fb;
+      --bg-hover: #f1f3f6;
+      --bg-active: #eef4ff;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #8b95a5;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.14); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(15, 23, 42, 0.25); }
+
+    .layout {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 254px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .brand {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #111827;
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .model-bar {
+      margin: 10px 12px 6px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .model-bar:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+    .model-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+    .dot.real { background: var(--green); }
+    .model-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .model-gear {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 10px 18px;
+    }
+
+    .nav-group-title {
+      padding: 12px 8px 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      margin-bottom: 2px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .nav-item.active {
+      background: var(--bg-active);
+      border-color: #bfdbfe;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #f1f3f6;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .nav-item.active .nav-num {
+      background: #dbeafe;
+      color: var(--accent);
+    }
+    .nav-name {
+      font-size: 12.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Middle Interactive Playground */
+    .main {
+      flex: 1;
+      min-width: 360px;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-base);
+      overflow: hidden;
+    }
+
+    .main-header {
+      height: 58px;
+      padding: 0 20px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .step-chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #111827;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .step-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .step-head p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: #111827;
+      border-color: #111827;
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1f2937; }
+    .btn-sm { height: 26px; padding: 0 9px; font-size: 11.5px; border-radius: 6px; }
+
+    .chat-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .overview-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .chat-empty {
+      margin: auto;
+      text-align: center;
+      max-width: 440px;
+      padding: 28px 20px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text-secondary);
+    }
+    .chat-empty h3 { margin: 0 0 8px; font-size: 15px; color: var(--text-primary); }
+    .chat-empty p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--text-muted); }
+
+    .msg-row { display: flex; flex-direction: column; gap: 8px; max-width: 820px; width: 100%; margin: 0 auto; }
+    .msg-row.user { align-items: flex-end; }
+    .msg-row.agent { align-items: flex-start; }
+
+    .bubble {
+      padding: 11px 14px;
+      border-radius: 12px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-width: 88%;
+      font-size: 13.5px;
+    }
+    .msg-row.user .bubble {
+      background: #111827;
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-row.agent .bubble {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .trace-box {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .trace-box summary {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      list-style: none;
+    }
+    .trace-list {
+      padding: 8px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-top: 1px solid var(--border);
+    }
+    .trace-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .trace-badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: #f3f4f6;
+      color: var(--text-secondary);
+    }
+    .trace-badge.thought { background: var(--purple-soft); color: var(--purple); }
+    .trace-badge.action { background: var(--accent-soft); color: var(--accent); }
+    .trace-badge.observation { background: #ecfeff; color: #0e7490; }
+    .trace-badge.route, .trace-badge.skill, .trace-badge.state { background: var(--amber-soft); color: var(--amber); }
+    .trace-badge.guard { background: var(--red-soft); color: var(--red); }
+    .trace-badge.final { background: var(--green-soft); color: var(--green); }
+    .trace-badge.memory, .trace-badge.retrieval, .trace-badge.agent { background: #eef2ff; color: #4338ca; }
+    .trace-detail {
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+
+    .samples {
+      padding: 8px 20px 6px;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      background: var(--bg-base);
+    }
+    .sample-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .sample-chip:hover {
+      border-color: #93c5fd;
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .composer {
+      padding: 10px 20px 16px;
+      background: var(--bg-base);
+      flex-shrink: 0;
+    }
+    .composer-inner {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 8px 10px 8px 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .composer-inner:focus-within {
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .composer textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background: transparent;
+      max-height: 120px;
+    }
+
+    /* Resizer */
+    .resizer {
+      width: 5px;
+      cursor: col-resize;
+      border-left: 1px solid var(--border);
+      background: transparent;
+      flex-shrink: 0;
+    }
+    .resizer:hover, .resizer.dragging {
+      border-left-color: var(--accent);
+      background: rgba(37, 99, 235, 0.16);
+    }
+
+    /* Right Doc & Source Pane */
+    .doc-pane {
+      width: 520px;
+      min-width: 340px;
+      max-width: 58%;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .doc-tabs {
+      height: 58px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 9px;
+      background: #f1f3f6;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .seg-btn {
+      padding: 5px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
+    }
+    .file-path {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .doc-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px 36px;
+    }
+
+    /* Markdown Typography */
+    .md h1 { font-size: 18px; margin: 0 0 12px; line-height: 1.35; }
+    .md h2 { font-size: 14.5px; margin: 20px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .md p { margin: 8px 0; line-height: 1.7; color: #374151; }
+    .md blockquote {
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+      color: #1e3a8a;
+    }
+    .md ul, .md ol { margin: 8px 0; padding-left: 20px; color: #374151; line-height: 1.7; }
+    .md li { margin: 4px 0; }
+    .md code {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+    .md pre {
+      margin: 10px 0;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: #1f2937;
+    }
+    .md pre code { background: none; border: none; padding: 0; }
+    .md table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+    .md th, .md td { padding: 7px 9px; border: 1px solid var(--border); text-align: left; }
+    .md th { background: var(--bg-subtle); color: var(--text-secondary); font-weight: 600; }
+
+    /* Source Viewer */
+    .source-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .source-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    pre.ts-code {
+      margin: 0;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: #1f2937;
+      white-space: pre;
+    }
+    .ts-kw { color: #cf222e; font-weight: 500; }
+    .ts-ty { color: #0550ae; }
+    .ts-st { color: #116329; }
+    .ts-cm { color: #6e7781; font-style: italic; }
+
+    /* Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-mask.open { display: grid; }
+    .modal {
+      width: 460px;
+      max-width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.18);
+    }
+    .modal h3 { margin: 0 0 6px; font-size: 15px; }
+    .modal p.tip { margin: 0 0 14px; font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .form-row { margin-bottom: 11px; }
+    .form-row label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; font-weight: 500; }
+    .form-row input {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-family: var(--mono);
+      font-size: 12px;
+      outline: none;
+    }
+    .form-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+    .modal-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand" id="brandHome" title="返回总览">
+        <div class="brand-row">
+          <div class="brand-logo">TS</div>
+          <h1>TS Agent Lab</h1>
+        </div>
+        <p>12 步现代 TypeScript 智能体教学</p>
+      </div>
+
+      <div class="model-bar" id="modelBar" title="点击切换 Mock / 真实大模型">
+        <div class="model-left">
+          <span id="modelDot" class="dot"></span>
+          <span id="modelText" class="model-label">加载中...</span>
+        </div>
+        <span class="model-gear">配置</span>
+      </div>
+
+      <nav class="nav" id="nav"></nav>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div class="step-head">
+          <span id="stepChip" class="step-chip">00</span>
+          <div style="min-width:0;">
+            <h2 id="stepTitle">TS Agent Lab 总览</h2>
+            <p id="stepSubtitle">用 12 个渐进步骤掌握 AI Agent 与现代 TypeScript</p>
+          </div>
+        </div>
+        <div>
+          <button id="resetBtn" class="btn hidden">重置状态</button>
+        </div>
+      </header>
+
+      <section id="chatArea" class="chat-area"></section>
+      <div id="samplesBar" class="samples hidden"></div>
+
+      <footer id="composerBar" class="composer hidden">
+        <div class="composer-inner">
+          <textarea id="chatInput" rows="1" placeholder="输入消息测试当前智能体（Enter 发送，Shift+Enter 换行）"></textarea>
+          <button id="sendBtn" class="btn btn-primary">发送</button>
+        </div>
+      </footer>
+    </main>
+
+    <div id="resizer" class="resizer" title="拖动调节文档宽度"></div>
+
+    <aside id="docPane" class="doc-pane">
+      <div class="doc-tabs">
+        <div class="seg">
+          <button class="seg-btn active" data-rtab="doc">教学文档</button>
+          <button class="seg-btn" data-rtab="source">TS 源码</button>
+        </div>
+        <span id="filePathText" class="file-path">docs/00-overview.md</span>
+      </div>
+      <div id="docBody" class="doc-body"></div>
+    </aside>
+  </div>
+
+  <!-- Model Config Modal -->
+  <div id="configModal" class="modal-mask">
+    <div class="modal">
+      <h3>模型配置（仅存当前进程内存）</h3>
+      <p class="tip">留空 API Key 时使用内置教学 Mock 模型；填入任意 OpenAI 兼容地址（或本机监控代理 <code>http://127.0.0.1:8787/v1</code>）即可接入真实大脑。</p>
+      <div class="form-row">
+        <label>Base URL</label>
+        <input id="cfgBaseUrl" placeholder="https://api.deepseek.com/v1" />
+      </div>
+      <div class="form-row">
+        <label>API Key</label>
+        <input id="cfgApiKey" type="password" placeholder="留空则使用 Mock 模型" />
+      </div>
+      <div class="form-row">
+        <label>Model</label>
+        <input id="cfgModel" placeholder="deepseek-chat" />
+      </div>
+      <div class="form-row">
+        <label>认证头名称（默认 Authorization；dots 可填 api-key）</label>
+        <input id="cfgAuthHeader" placeholder="Authorization" />
+      </div>
+      <div class="form-row">
+        <label>认证头前缀（默认 "Bearer "；dots 留空）</label>
+        <input id="cfgAuthPrefix" placeholder="Bearer " />
+      </div>
+      <div class="modal-foot">
+        <button id="useMockBtn" class="btn">切回 Mock 模式</button>
+        <div style="display:flex;gap:8px;">
+          <button id="closeCfgBtn" class="btn">取消</button>
+          <button id="saveCfgBtn" class="btn btn-primary">保存生效</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      steps: [],
+      overviewDoc: '',
+      model: null,
+      currentId: 'overview',
+      stepDetail: null,
+      rightTab: 'doc',
+      histories: new Map(), // stepId -> [{ role, content, trace?, durationMs? }]
+      sending: false,
+    };
+
+    const navEl = document.getElementById('nav');
+    const stepChip = document.getElementById('stepChip');
+    const stepTitle = document.getElementById('stepTitle');
+    const stepSubtitle = document.getElementById('stepSubtitle');
+    const chatArea = document.getElementById('chatArea');
+    const samplesBar = document.getElementById('samplesBar');
+    const composerBar = document.getElementById('composerBar');
+    const resetBtn = document.getElementById('resetBtn');
+    const docBody = document.getElementById('docBody');
+    const docPane = document.getElementById('docPane');
+    const filePathText = document.getElementById('filePathText');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function inlineMd(text) {
+      return esc(text)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function renderMarkdown(md) {
+      const lines = String(md || '').split(/\r?\n/);
+      const out = [];
+      let inCode = false;
+      let codeBuf = [];
+      let inList = null; // 'ul' | 'ol'
+      let inTable = false;
+      let tableRows = [];
+
+      const flushList = () => {
+        if (inList) {
+          out.push(`</${inList}>`);
+          inList = null;
+        }
+      };
+
+      const flushTable = () => {
+        if (!inTable) return;
+        const rows = tableRows.filter((r) => !/^\|[\s\-:|]+\|$/.test(r.trim()));
+        if (rows.length) {
+          const cells = (row) => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+          const head = cells(rows[0]).map((c) => `<th>${inlineMd(c)}</th>`).join('');
+          const body = rows.slice(1).map((r) => `<tr>${cells(r).map((c) => `<td>${inlineMd(c)}</td>`).join('')}</tr>`).join('');
+          out.push(`<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`);
+        }
+        inTable = false;
+        tableRows = [];
+      };
+
+      for (const line of lines) {
+        if (line.trim().startsWith('```')) {
+          flushList();
+          flushTable();
+          if (inCode) {
+            out.push(`<pre><code>${esc(codeBuf.join('\n'))}</code></pre>`);
+            codeBuf = [];
+            inCode = false;
+          } else {
+            inCode = true;
+          }
+          continue;
+        }
+        if (inCode) {
+          codeBuf.push(line);
+          continue;
+        }
+        if (line.trim().startsWith('|') && line.trim().endsWith('|')) {
+          flushList();
+          inTable = true;
+          tableRows.push(line);
+          continue;
+        } else {
+          flushTable();
+        }
+
+        if (!line.trim()) {
+          flushList();
+          continue;
+        }
+        if (line.startsWith('# ')) {
+          flushList();
+          out.push(`<h1>${inlineMd(line.slice(2))}</h1>`);
+        } else if (line.startsWith('## ')) {
+          flushList();
+          out.push(`<h2>${inlineMd(line.slice(3))}</h2>`);
+        } else if (line.startsWith('> ')) {
+          flushList();
+          out.push(`<blockquote>${inlineMd(line.slice(2))}</blockquote>`);
+        } else if (/^[-*]\s+/.test(line)) {
+          if (inList !== 'ul') { flushList(); inList = 'ul'; out.push('<ul>'); }
+          out.push(`<li>${inlineMd(line.replace(/^[-*]\s+/, ''))}</li>`);
+        } else if (/^(\d+)\.\s+/.test(line)) {
+          const m = line.match(/^(\d+)\.\s+(.*)$/);
+          if (inList !== 'ol') { flushList(); inList = 'ol'; out.push(`<ol start="${m[1]}">`); }
+          out.push(`<li>${inlineMd(m[2])}</li>`);
+        } else {
+          flushList();
+          out.push(`<p>${inlineMd(line)}</p>`);
+        }
+      }
+      flushList();
+      flushTable();
+      return `<div class="md">${out.join('')}</div>`;
+    }
+
+    function highlightTs(code) {
+      const escaped = esc(code);
+      const tokenRe = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`)|\b(import|export|from|type|const|let|async|await|function|return|if|else|for|while|switch|case|default|try|catch|throw|new|readonly|in|of|continue|break)\b|\b(Promise|string|number|boolean|unknown|void|Record|Map|Agent|ChatModel|Message|TraceEntry)\b/g;
+      return escaped.replace(tokenRe, (m, cm, st, kw, ty) => {
+        if (cm) return `<span class="ts-cm">${cm}</span>`;
+        if (st) return `<span class="ts-st">${st}</span>`;
+        if (kw) return `<span class="ts-kw">${kw}</span>`;
+        if (ty) return `<span class="ts-ty">${ty}</span>`;
+        return m;
+      });
+    }
+
+    function renderModelBadge() {
+      const m = state.model;
+      if (!m) return;
+      document.getElementById('modelDot').classList.toggle('real', m.mode === 'real');
+      document.getElementById('modelText').textContent = m.mode === 'real' ? `真模型 · ${m.model}` : 'Mock 教学模式';
+    }
+
+    function renderNav() {
+      const items = [
+        `<button class="nav-item ${state.currentId === 'overview' ? 'active' : ''}" data-id="overview">
+          <span class="nav-num">00</span>
+          <span class="nav-name">总览与学习地图</span>
+        </button>`,
+      ];
+
+      let lastGroup = '';
+      for (const s of state.steps) {
+        if (s.group !== lastGroup) {
+          lastGroup = s.group;
+          items.push(`<div class="nav-group-title">${esc(s.group)}</div>`);
+        }
+        items.push(`
+          <button class="nav-item ${state.currentId === s.id ? 'active' : ''}" data-id="${s.id}">
+            <span class="nav-num">${esc(s.stepNumber)}</span>
+            <span class="nav-name">${esc(s.title)}</span>
+          </button>
+        `);
+      }
+
+      navEl.innerHTML = items.join('');
+      navEl.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => selectStep(btn.dataset.id));
+      });
+    }
+
+    function renderRightPane() {
+      document.querySelectorAll('.seg-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.rtab === state.rightTab);
+      });
+
+      if (state.currentId === 'overview') {
+        filePathText.textContent = 'docs/00-overview.md';
+        docBody.innerHTML = renderMarkdown(state.overviewDoc);
+        return;
+      }
+
+      const detail = state.stepDetail;
+      if (!detail) return;
+
+      if (state.rightTab === 'doc') {
+        filePathText.textContent = detail.docFile;
+        docBody.innerHTML = renderMarkdown(detail.doc);
+      } else {
+        filePathText.textContent = detail.sourceFile;
+        docBody.innerHTML = `
+          <div class="source-wrap">
+            <div class="source-bar">
+              <span>${esc(detail.sourceFile)}</span>
+              <button class="btn btn-sm" id="copySrcBtn">复制源码</button>
+            </div>
+            <pre class="ts-code">${highlightTs(detail.source)}</pre>
+          </div>
+        `;
+        document.getElementById('copySrcBtn')?.addEventListener('click', async (e) => {
+          await navigator.clipboard.writeText(detail.source);
+          e.target.textContent = '已复制';
+          setTimeout(() => { e.target.textContent = '复制源码'; }, 1200);
+        });
+      }
+    }
+
+    function renderChat() {
+      if (state.currentId === 'overview') {
+        chatArea.innerHTML = `
+          <div class="overview-wrap">
+            ${renderMarkdown(state.overviewDoc)}
+            <div style="margin-top:18px;">
+              <button class="btn btn-primary" id="startStep01Btn">从 Step 01 开始动手体验 →</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('startStep01Btn')?.addEventListener('click', () => selectStep('step01'));
+        return;
+      }
+
+      const list = state.histories.get(state.currentId) || [];
+      if (!list.length) {
+        const d = state.stepDetail;
+        chatArea.innerHTML = `
+          <div class="chat-empty">
+            <h3>Step ${esc(d?.stepNumber || '')} · ${esc(d?.title || '')}</h3>
+            <p>${esc(d?.subtitle || '')}。<br/>点击下方示例问题或自己输入消息，右侧可以随时切换「教学文档」和「TS 源码」对照学习。</p>
+          </div>
+        `;
+        return;
+      }
+
+      chatArea.innerHTML = list.map((m) => {
+        if (m.role === 'user') {
+          return `<div class="msg-row user"><div class="bubble">${esc(m.content)}</div></div>`;
+        }
+        const traceHtml = m.trace && m.trace.length ? `
+          <details class="trace-box" open>
+            <summary>
+              <span>执行轨迹（${m.trace.length} 步）</span>
+              <span style="font-family:var(--mono);font-size:11px;color:var(--text-muted);">${m.durationMs ?? 0}ms</span>
+            </summary>
+            <div class="trace-list">
+              ${m.trace.map((t) => `
+                <div class="trace-item">
+                  <span class="trace-badge ${esc(t.kind)}">${esc(t.label)}</span>
+                  <span class="trace-detail">${esc(t.detail)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </details>
+        ` : '';
+        return `
+          <div class="msg-row agent">
+            <div class="bubble">${esc(m.content)}</div>
+            ${traceHtml}
+          </div>
+        `;
+      }).join('');
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    async function selectStep(id) {
+      state.currentId = id;
+      location.hash = id === 'overview' ? '' : `#${id}`;
+      renderNav();
+
+      if (id === 'overview') {
+        stepChip.textContent = '00';
+        stepTitle.textContent = 'TS Agent Lab 总览';
+        stepSubtitle.textContent = '用 12 个渐进步骤掌握 AI Agent 与现代 TypeScript';
+        resetBtn.classList.add('hidden');
+        samplesBar.classList.add('hidden');
+        composerBar.classList.add('hidden');
+        renderChat();
+        renderRightPane();
+        return;
+      }
+
+      const res = await fetch(`/api/steps/${id}`);
+      state.stepDetail = await res.json();
+      const d = state.stepDetail;
+
+      stepChip.textContent = d.stepNumber;
+      stepTitle.textContent = d.title;
+      stepSubtitle.textContent = d.subtitle;
+      resetBtn.classList.remove('hidden');
+      samplesBar.classList.remove('hidden');
+      composerBar.classList.remove('hidden');
+
+      samplesBar.innerHTML = (d.samples || []).map((q) =>
+        `<button class="sample-chip" data-q="${esc(q)}">${esc(q)}</button>`
+      ).join('');
+      samplesBar.querySelectorAll('.sample-chip').forEach((btn) => {
+        btn.addEventListener('click', () => sendMessage(btn.dataset.q));
+      });
+
+      renderChat();
+      renderRightPane();
+    }
+
+    async function sendMessage(text) {
+      const input = String(text ?? chatInput.value).trim();
+      if (!input || state.sending || state.currentId === 'overview') return;
+
+      state.sending = true;
+      sendBtn.disabled = true;
+      sendBtn.textContent = '运行中...';
+      chatInput.value = '';
+
+      const list = state.histories.get(state.currentId) || [];
+      list.push({ role: 'user', content: input });
+      state.histories.set(state.currentId, list);
+      renderChat();
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ stepId: state.currentId, input }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        list.push({
+          role: 'agent',
+          content: data.reply,
+          trace: data.trace,
+          durationMs: data.durationMs,
+        });
+      } catch (err) {
+        list.push({
+          role: 'agent',
+          content: `调用出错：${err.message}`,
+          trace: [],
+        });
+      } finally {
+        state.sending = false;
+        sendBtn.disabled = false;
+        sendBtn.textContent = '发送';
+        renderChat();
+      }
+    }
+
+    // Resizer
+    (function initResizer() {
+      const resizer = document.getElementById('resizer');
+      let dragging = false;
+      resizer.addEventListener('mousedown', () => {
+        dragging = true;
+        resizer.classList.add('dragging');
+        document.body.style.userSelect = 'none';
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        const nextW = Math.min(Math.max(window.innerWidth - e.clientX, 320), window.innerWidth * 0.55);
+        docPane.style.width = `${nextW}px`;
+      });
+      window.addEventListener('mouseup', () => {
+        if (!dragging) return;
+        dragging = false;
+        resizer.classList.remove('dragging');
+        document.body.style.userSelect = '';
+      });
+    })();
+
+    // Events
+    document.getElementById('brandHome').addEventListener('click', () => selectStep('overview'));
+    document.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.rightTab = btn.dataset.rtab;
+        renderRightPane();
+      });
+    });
+
+    sendBtn.addEventListener('click', () => sendMessage());
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    resetBtn.addEventListener('click', async () => {
+      if (state.currentId === 'overview') return;
+      await fetch('/api/reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stepId: state.currentId }),
+      });
+      state.histories.set(state.currentId, []);
+      renderChat();
+    });
+
+    // Model Config Modal
+    const modal = document.getElementById('configModal');
+    document.getElementById('modelBar').addEventListener('click', () => {
+      const m = state.model || {};
+      document.getElementById('cfgBaseUrl').value = m.baseUrl || 'https://api.deepseek.com/v1';
+      document.getElementById('cfgApiKey').value = '';
+      document.getElementById('cfgModel').value = m.mode === 'real' ? m.model : 'deepseek-chat';
+      document.getElementById('cfgAuthHeader').value = m.authHeader || 'Authorization';
+      document.getElementById('cfgAuthPrefix').value = m.authPrefix ?? 'Bearer ';
+      modal.classList.add('open');
+    });
+    document.getElementById('closeCfgBtn').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('useMockBtn').addEventListener('click', async () => {
+      const res = await fetch('/api/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ useMock: true }),
+      });
+      const data = await res.json();
+      state.model = data.model;
+      renderModelBadge();
+      modal.classList.remove('open');
+    });
+    document.getElementById('saveCfgBtn').addEventListener('click', async () => {
+      const res = await fetch('/api/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          baseUrl: document.getElementById('cfgBaseUrl').value,
+          apiKey: document.getElementById('cfgApiKey').value,
+          model: document.getElementById('cfgModel').value,
+          authHeader: document.getElementById('cfgAuthHeader').value,
+          authPrefix: document.getElementById('cfgAuthPrefix').value,
+        }),
+      });
+      const data = await res.json();
+      state.model = data.model;
+      renderModelBadge();
+      modal.classList.remove('open');
+    });
+
+    async function bootstrap() {
+      const res = await fetch('/api/overview');
+      const data = await res.json();
+      state.steps = data.steps || [];
+      state.overviewDoc = data.overviewDoc || '';
+      state.model = data.model;
+      renderModelBadge();
+
+      const hashId = location.hash.replace(/^#/, '');
+      const valid = state.steps.some((s) => s.id === hashId);
+      await selectStep(valid ? hashId : 'step01');
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
