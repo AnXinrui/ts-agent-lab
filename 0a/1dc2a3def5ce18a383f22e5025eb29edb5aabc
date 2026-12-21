@@ -1,0 +1,99 @@
+docs/00-overview.md
+  s_4a60cd9910e753::t_a28751a6f270d3 1-37
+docs/step01.md
+  s_4a60cd9910e753::t_be2a05fff26ec0 1-29
+docs/step02.md
+  s_4a60cd9910e753::t_6bee88497cc579 1-33
+docs/step03.md
+  s_4a60cd9910e753::t_9cd350594e472a 1-41
+docs/step04.md
+  s_4a60cd9910e753::t_8a8c352e733289 1-31
+docs/step07.md
+  s_4a60cd9910e753::t_4ad07e6d3ffdf1 1-31
+docs/step08.md
+  s_4a60cd9910e753::t_cba7c8bbcfcc79 1-29
+docs/step09.md
+  s_4a60cd9910e753::t_10e22d9c2605b4 1-32
+docs/step10.md
+  s_4a60cd9910e753::t_2adbcdb18ee730 1-33
+docs/step11.md
+  s_4a60cd9910e753::t_029f95a0ca65c2 1-34
+src/core/json.ts
+  s_4a60cd9910e753::t_16017e8e9a339a 1-16
+src/llm/mock-model.ts
+  s_4a60cd9910e753::t_6e8760a8924b20 1-310
+src/steps/index.ts
+  s_4a60cd9910e753::t_ff9adb4c6869a3 1-152
+src/steps/step01-chat.ts
+  s_4a60cd9910e753::t_0e641f4cdcc9d3 1-28
+src/steps/step05-memory.ts
+  s_4a60cd9910e753::t_3ef76540305fac 1-63
+src/steps/step09-skill.ts
+  s_4a60cd9910e753::t_3334074030ed8d 1-88
+src/steps/step10-multi-agent.ts
+  s_4a60cd9910e753::t_7146ecfd8449a5 1-69
+.env.example
+  s_4a60cd9910e753::t_10371c760d7d9d 1-13
+.github/workflows/pages.yml
+  s_4a60cd9910e753::t_403eaa71bf8d64 1-34
+.gitignore
+  s_4a60cd9910e753::t_bfb2a574ca71db 1-6
+docs/step05.md
+  s_4a60cd9910e753::t_d2d7ddc52a961f 1-32
+docs/step06.md
+  s_4a60cd9910e753::t_b5386273d95dd7 1-33
+docs/step12.md
+  s_4a60cd9910e753::t_5927bcfb7c4f5d 1-34
+package-lock.json
+  s_4a60cd9910e753::t_bcdf02e44a6091 1-50
+package.json
+  s_4a60cd9910e753::t_37e052446d75d5 1-22
+public/index.html
+  s_4a60cd9910e753::t_d9bd2a5c2aba46 1-1189
+scripts/build-pages.mjs
+  s_4a60cd9910e753::t_2bf249bc123aad 1-267
+src/cli.ts
+  s_4a60cd9910e753::t_51265c508c3bda 1-150
+src/core/types.ts
+  s_4a60cd9910e753::t_6ee8c16093f153 1-77
+src/llm/env.ts
+  s_4a60cd9910e753::t_df8ae1fcdf6443 1-57
+src/llm/openai-model.ts
+  s_4a60cd9910e753::t_f1e6320f8ed4e6 1-52
+src/server.ts
+  s_4a60cd9910e753::t_352571a6cb7577 1-191
+src/steps/step02-prompt.ts
+  s_4a60cd9910e753::t_a333c472e956c0 1-53
+src/steps/step03-react.ts
+  s_4a60cd9910e753::t_b77ea7b1263b37 1-100
+src/steps/step04-tool-call.ts
+  s_4a60cd9910e753::t_ff7866b5451991 1-153
+src/steps/step06-router.ts
+  s_4a60cd9910e753::t_8f2f104d45f693 1-65
+src/steps/step07-rag.ts
+  s_4a60cd9910e753::t_f3a44e5dd65c9e 1-104
+src/steps/step08-mcp.ts
+  s_4a60cd9910e753::t_05333d6ffd8e42 1-139
+src/steps/step11-loop-guard.ts
+  s_4a60cd9910e753::t_b502bafdd922fa 1-105
+src/steps/step12-workflow.ts
+  s_4a60cd9910e753::t_0735afd104c180 1-84
+tsconfig.json
+  s_4a60cd9910e753::t_246f7d9b105b50 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0a1dc2a3def5ce18a383f22e5025eb29edb5aabc",
+  "prompts": {},
+  "sessions": {
+    "s_4a60cd9910e753": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "acb253b4-6611-42bf-a736-de6377a2d473",
+        "model": "grok-4.7"
+      },
+      "human_author": "xinrui.an <xinrui.an01@lkcoffee.com>"
+    }
+  }
+}
