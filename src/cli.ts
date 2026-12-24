@@ -1,21 +1,14 @@
 import * as readline from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
 import { isRealModelEnabled, readLlmConfig } from './llm/env.js';
-import { createMockModel } from './llm/mock-model.js';
-import { createOpenAiModel } from './llm/openai-model.js';
-import { findStep, STEPS } from './steps/index.js';
-import type { Agent, TraceEntry } from './core/types.js';
+import { findStep, startLesson, STEPS, type TraceEntry } from './catalog.js';
 
 const llmConfig = readLlmConfig();
 const useReal = isRealModelEnabled(llmConfig);
 
-function createModelFor(stepId: string) {
-  return useReal ? createOpenAiModel(llmConfig) : createMockModel(stepId);
-}
-
 function printBanner() {
   console.log('====================================================');
-  console.log('  TS Agent Lab · 12 步地道 TypeScript 智能体教学工程');
+  console.log('  TS Agent Lab · 12 个独立 TypeScript 智能体项目');
   console.log(`  模型模式: ${useReal ? `真实模型 (${llmConfig.model} @ ${llmConfig.baseUrl})` : '内置 Mock 模型（零 Key 可跑完 12 步）'}`);
   console.log('====================================================');
 }
@@ -38,9 +31,9 @@ function printTrace(trace: readonly TraceEntry[]) {
   }
 }
 
-async function runOneTurn(agent: Agent, input: string) {
+async function runOneTurn(chat: ReturnType<typeof startLesson>, input: string) {
   const start = Date.now();
-  const result = await agent.chat(input);
+  const result = await chat(input);
   const ms = Date.now() - start;
   console.log(`\n你> ${input}`);
   console.log(`Agent> ${result.reply}`);
@@ -56,13 +49,13 @@ async function startRepl() {
   printStepList();
 
   const rl = readline.createInterface({ input: stdin, output: stdout });
-  let activeStepId = 'step01';
-  let activeAgent = findStep(activeStepId)!.create(createModelFor(activeStepId));
-  console.log(`当前默认进入 ${activeStepId} (${activeAgent.title})。输入 /step03 切换，/reset 重置，/list 查目录，/exit 退出。\n`);
+  let active = STEPS[0]!;
+  let chat = startLesson(active, llmConfig);
+  console.log(`当前默认进入 ${active.id} (${active.title})。输入 /step03 切换，/reset 重置，/list 查目录，/exit 退出。\n`);
 
   try {
     while (true) {
-      const raw = await rl.question(`[${activeStepId}] 你> `);
+      const raw = await rl.question(`[${active.id}] 你> `);
       const line = raw.trim();
       if (!line) continue;
       if (line === '/exit' || line === 'exit' || line === 'quit') break;
@@ -71,8 +64,8 @@ async function startRepl() {
         continue;
       }
       if (line === '/reset') {
-        activeAgent.reset();
-        console.log(`已重置 ${activeStepId} 的内部状态。\n`);
+        chat = startLesson(active, llmConfig);
+        console.log(`已重置 ${active.id} 的内部状态。\n`);
         continue;
       }
       if (line.startsWith('/step')) {
@@ -82,14 +75,14 @@ async function startRepl() {
           console.log(`未找到场景 ${nextId}，输入 /list 查看可用编号。\n`);
           continue;
         }
-        activeStepId = desc.id;
-        activeAgent = desc.create(createModelFor(desc.id));
+        active = desc;
+        chat = startLesson(active, llmConfig);
         console.log(`已切换到 ${desc.id} · ${desc.title}（${desc.subtitle}）\n`);
         continue;
       }
 
       try {
-        await runOneTurn(activeAgent, line);
+        await runOneTurn(chat, line);
         console.log('');
       } catch (err) {
         console.error(`执行失败: ${err instanceof Error ? err.message : String(err)}\n`);
@@ -132,10 +125,10 @@ async function main() {
       return;
     }
     printBanner();
-    const agent = desc.create(createModelFor(desc.id));
+    const chat = startLesson(desc, llmConfig);
     console.log(`场景: ${desc.id} · ${desc.title}`);
     for (const input of inputs) {
-      await runOneTurn(agent, input);
+      await runOneTurn(chat, input);
     }
     return;
   }

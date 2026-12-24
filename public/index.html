@@ -583,6 +583,14 @@
       font-size: 11px;
       color: var(--text-secondary);
     }
+    .source-bar select {
+      max-width: 72%;
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: white;
+      font: inherit;
+    }
     pre.ts-code {
       margin: 0;
       padding: 14px;
@@ -646,7 +654,7 @@
           <div class="brand-logo">TS</div>
           <h1>TS Agent Lab</h1>
         </div>
-        <p>12 步现代 TypeScript 智能体教学</p>
+        <p>12 个独立 TypeScript 智能体项目</p>
       </div>
 
       <div class="model-bar" id="modelBar" title="点击切换 Mock / 真实大模型">
@@ -691,7 +699,7 @@
       <div class="doc-tabs">
         <div class="seg">
           <button class="seg-btn active" data-rtab="doc">教学文档</button>
-          <button class="seg-btn" data-rtab="source">TS 源码</button>
+          <button class="seg-btn" data-rtab="source">项目源码</button>
         </div>
         <span id="filePathText" class="file-path">docs/00-overview.md</span>
       </div>
@@ -770,6 +778,7 @@
 
     function inlineMd(text) {
       return esc(text)
+        .replace(/\[([^\]]+)\]\((https:\/\/github\.com\/[\w./-]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
         .replace(/`([^`]+)`/g, '<code>$1</code>')
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     }
@@ -907,7 +916,9 @@
     }
 
     function renderRightPane() {
+      docBody.scrollTop = 0;
       document.querySelectorAll('.seg-btn').forEach((b) => {
+        b.hidden = b.dataset.rtab === 'source' && state.currentId === 'overview';
         b.classList.toggle('active', b.dataset.rtab === state.rightTab);
       });
 
@@ -924,20 +935,32 @@
         filePathText.textContent = detail.docFile;
         docBody.innerHTML = renderMarkdown(detail.doc);
       } else {
-        filePathText.textContent = detail.sourceFile;
+        filePathText.textContent = `lessons/${detail.id}/`;
         docBody.innerHTML = `
           <div class="source-wrap">
             <div class="source-bar">
-              <span>${esc(detail.sourceFile)}</span>
+              <select aria-label="项目文件" id="sourceFile"></select>
               <button class="btn btn-sm" id="copySrcBtn">复制源码</button>
             </div>
-            <pre class="ts-code">${highlightTs(detail.source)}</pre>
+            <pre class="ts-code"></pre>
           </div>
         `;
-        document.getElementById('copySrcBtn')?.addEventListener('click', async (e) => {
-          await navigator.clipboard.writeText(detail.source);
-          e.target.textContent = '已复制';
-          setTimeout(() => { e.target.textContent = '复制源码'; }, 1200);
+        const picker = document.getElementById('sourceFile');
+        const code = docBody.querySelector('.ts-code');
+        const copy = document.getElementById('copySrcBtn');
+        for (const { file } of detail.sources) picker.add(new Option(file, file));
+        const showFile = () => {
+          const { file, content } = detail.sources[picker.selectedIndex];
+          code.innerHTML = file.endsWith('.ts') ? highlightTs(content) : esc(content);
+          code.scrollLeft = docBody.scrollTop = 0;
+          copy.textContent = '复制源码';
+        };
+        picker.addEventListener('change', showFile);
+        showFile();
+        copy.addEventListener('click', async () => {
+          await navigator.clipboard.writeText(detail.sources[picker.selectedIndex].content);
+          copy.textContent = '已复制';
+          setTimeout(() => { copy.textContent = '复制源码'; }, 1200);
         });
       }
     }
@@ -962,7 +985,7 @@
         chatArea.innerHTML = `
           <div class="chat-empty">
             <h3>Step ${esc(d?.stepNumber || '')} · ${esc(d?.title || '')}</h3>
-            <p>${esc(d?.subtitle || '')}。<br/>点击下方示例问题或自己输入消息，右侧可以随时切换「教学文档」和「TS 源码」对照学习。</p>
+            <p>${esc(d?.subtitle || '')}。<br/>点击下方示例或输入问题，在「项目源码」中切换文件。</p>
           </div>
         `;
         return;
@@ -1000,6 +1023,7 @@
 
     async function selectStep(id) {
       state.currentId = id;
+      state.rightTab = 'doc';
       location.hash = id === 'overview' ? '' : `#${id}`;
       renderNav();
 
@@ -1016,7 +1040,9 @@
       }
 
       const res = await fetch(`/api/steps/${id}`);
-      state.stepDetail = await res.json();
+      const detail = await res.json();
+      if (state.currentId !== id) return;
+      state.stepDetail = detail;
       const d = state.stepDetail;
 
       stepChip.textContent = d.stepNumber;

@@ -1,31 +1,23 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { isRealModelEnabled, loadEnvFile, readLlmConfig, type LlmConfig } from './llm/env.js';
-import { createMockModel } from './llm/mock-model.js';
-import { createOpenAiModel } from './llm/openai-model.js';
-import { findStep, STEPS } from './steps/index.js';
-import type { Agent } from './core/types.js';
+import { findStep, startLesson, STEPS } from './catalog.js';
+import { describeStep, readOverview, readProject, root } from './course-files.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT_DIR = path.resolve(__dirname, '..');
-const PUBLIC_HTML = path.join(ROOT_DIR, 'public', 'index.html');
+const PUBLIC_HTML = path.join(root, 'public', 'index.html');
 
 let activeConfig: LlmConfig = readLlmConfig();
-const agentInstances = new Map<string, Agent>();
+const sessions = new Map<string, ReturnType<typeof startLesson>>();
 
-function getOrCreateAgent(stepId: string): Agent | null {
-  const cached = agentInstances.get(stepId);
+function getSession(stepId: string) {
+  const cached = sessions.get(stepId);
   if (cached) return cached;
   const desc = findStep(stepId);
   if (!desc) return null;
-  const model = isRealModelEnabled(activeConfig)
-    ? createOpenAiModel(activeConfig)
-    : createMockModel(stepId);
-  const agent = desc.create(model);
-  agentInstances.set(stepId, agent);
-  return agent;
+  const chat = startLesson(desc, activeConfig);
+  sessions.set(stepId, chat);
+  return chat;
 }
 
 function getSafeModelStatus() {
@@ -64,11 +56,6 @@ function readJsonBody<T>(req: http.IncomingMessage): Promise<T> {
   });
 }
 
-function readProjectFile(relPath: string): string {
-  const full = path.join(ROOT_DIR, relPath);
-  return fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : '';
-}
-
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? '/', `http://${req.headers.host ?? '127.0.0.1'}`);
@@ -87,17 +74,8 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && pathname === '/api/overview') {
       sendJson(res, 200, {
         model: getSafeModelStatus(),
-        overviewDoc: readProjectFile('docs/00-overview.md'),
-        steps: STEPS.map((s) => ({
-          id: s.id,
-          stepNumber: s.stepNumber,
-          group: s.group,
-          title: s.title,
-          subtitle: s.subtitle,
-          samples: s.samples,
-          sourceFile: s.sourceFile,
-          docFile: s.docFile,
-        })),
+        overviewDoc: readOverview(),
+        steps: STEPS.map(describeStep),
       });
       return;
     }
@@ -109,18 +87,7 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 404, { error: '场景不存在' });
         return;
       }
-      sendJson(res, 200, {
-        id: desc.id,
-        stepNumber: desc.stepNumber,
-        group: desc.group,
-        title: desc.title,
-        subtitle: desc.subtitle,
-        samples: desc.samples,
-        docFile: desc.docFile,
-        sourceFile: desc.sourceFile,
-        doc: readProjectFile(desc.docFile),
-        source: readProjectFile(desc.sourceFile),
-      });
+      sendJson(res, 200, readProject(desc));
       return;
     }
 
@@ -132,13 +99,13 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 400, { error: '缺少 stepId 或 input' });
         return;
       }
-      const agent = getOrCreateAgent(stepId);
-      if (!agent) {
+      const chat = getSession(stepId);
+      if (!chat) {
         sendJson(res, 404, { error: `未知场景: ${stepId}` });
         return;
       }
       const startedAt = Date.now();
-      const result = await agent.chat(input);
+      const result = await chat(input);
       sendJson(res, 200, {
         reply: result.reply,
         trace: result.trace,
@@ -151,8 +118,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && pathname === '/api/reset') {
       const body = await readJsonBody<{ stepId?: string }>(req);
       const stepId = String(body.stepId ?? '');
-      const agent = agentInstances.get(stepId);
-      agent?.reset();
+      sessions.delete(stepId);
       sendJson(res, 200, { ok: true });
       return;
     }
@@ -170,7 +136,7 @@ const server = http.createServer(async (req, res) => {
           authPrefix: body.authPrefix !== undefined ? body.authPrefix : activeConfig.authPrefix,
         });
       }
-      agentInstances.clear();
+      sessions.clear();
       sendJson(res, 200, { ok: true, model: getSafeModelStatus() });
       return;
     }
@@ -181,7 +147,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-const fileEnv = loadEnvFile(ROOT_DIR);
+const fileEnv = loadEnvFile(root);
 const port = Number(process.env.PORT || fileEnv.PORT || 3099);
 const host = '127.0.0.1';
 

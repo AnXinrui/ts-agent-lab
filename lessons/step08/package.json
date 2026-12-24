@@ -1,0 +1,19 @@
+{
+  "name": "ts-agent-step08",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP 协议",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "tsc && node --env-file-if-exists=.env dist/main.js"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

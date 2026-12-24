@@ -1,37 +1,53 @@
-# TS Agent Lab · 用 12 个渐进步骤掌握 AI Agent 与现代 TypeScript
+# TS Agent Lab · 12 个可以单独运行的智能体项目
 
-> 核心公式：**智能体 = 大模型（大脑） + 控制循环与工具策略（骨架）**
+想看模型如何回复一句话，从第 01 节开始。想知道工具结果怎么回到模型，对照第 03 和 04 节。想写一个能记住你名字的助手，直接打开第 05 节。
 
-这个教学工程用**零运行时依赖的现代 TypeScript**，从最简单的 10 行对话函数出发，每一步只引入一个核心能力，演进到带守卫和状态机的工作流智能体。
+## 三分钟跑一次
 
-## 为什么这套代码不像「Java 翻译版 TS」
+准备 Node.js 22.18+ 或 24 LTS 和 npm。打开任意一节，点击「下载本节 ZIP」，解压并进入项目目录。若你已经克隆了整个仓库，先进入对应的 `lessons/stepXX` 目录。
 
-很多从 Java 转来写 TS 的示例，会把 `interface + abstract class BaseAgent + static class Models + config.properties` 原样搬进 TypeScript。这套工程坚持地道现代 TS 惯用法：
+```bash
+npm ci
+npm start
+```
 
-- **函数优先，少写空壳类**：`ChatModel` 直接定义为 `(messages: readonly Message[]) => Promise<string>`；每个智能体用 `createXxxAgent(model)` 工厂函数返回对象字面量。
-- **用闭包封装私有状态**：像 Step05 的记忆窗口与摘要，直接放在函数作用域里，比 `private` 字段更简洁。
-- **用可辨识联合类型建模分支**：像 Step03 的 `ReActStep`、Step04 的 `ModelDecision`，让 TypeScript 编译器在 `if ('final' in parsed)` 时自动收窄类型。
-- **标准 `.env` + 原生 `fetch`**：无需 `config.properties` 解析，也不引入任何第三方 SDK。
+第一次安装后，每次改完代码只需要 `npm start`。不填 Key 就在本机运行 Mock。想自己出题，试试在第 03 节执行 `npm start -- "计算 128 * 36"`，看计算器返回的 4608 怎样变成回答。
 
-## 12 步学习路线
+## 学习地图
 
-| 分组 | 步骤 | 核心能力 | 解决什么问题 |
-|---|---|---|---|
-| 基础内核 | Step 01 | 对话智能体 | 最小闭环：输入 → 模型 → 输出 |
-| 基础内核 | Step 02 | 提示词工程 | 用三层 System Prompt 稳住角色与格式 |
-| 基础内核 | Step 03 | ReAct 循环 | 让模型边想边调工具，把结果喂回继续推理 |
-| 基础内核 | Step 04 | 工具调用 | 用泛型 Schema 约束工具参数并做边界校验 |
-| 记忆与路由 | Step 05 | 记忆系统 | 多轮对话上下文 + 超限自动摘要压缩 |
-| 记忆与路由 | Step 06 | 意图路由 | 先分类，再交给不同专家 Prompt 处理 |
-| 知识与扩展 | Step 07 | RAG 检索增强 | 查本地知识库再回答，防止模型胡编 |
-| 知识与扩展 | Step 08 | MCP 协议 | 通过 `tools/list` 和 `tools/call` 解耦外部能力 |
-| 知识与扩展 | Step 09 | Skills 编排 | L0 目录常驻，L1 规范按需加载省 Token |
-| 协作与生产化 | Step 10 | 多智能体协作 | 拆成 Planner / Executor / Reviewer 流水线 |
-| 协作与生产化 | Step 11 | Loop 守卫 | 最大步数、超时、重复调用熔断保险丝 |
-| 协作与生产化 | Step 12 | 工作流状态机 | 用显式节点与条件边拦截高风险动作 |
+| 主题 | 项目 | 读代码时要回答的问题 |
+|---|---|---|
+| 对话 | Step 01 | 用户的一句话怎样变成 HTTP 请求？ |
+| 提示词 | Step 02 | 怎样只改输出格式，保持角色不变？ |
+| ReAct | Step 03 | 为什么执行完工具还要再问一次模型？ |
+| 工具 | Step 04 | 同时查两张订单，怎样配对请求和结果？ |
+| 记忆 | Step 05 | 原消息离开窗口后，名字存在哪里？ |
+| 路由 | Step 06 | 分类结果不合法时让谁回答？ |
+| RAG | Step 07 | 哪些段落得分最高？没证据时怎么办？ |
+| MCP | Step 08 | 如何用两次 JSON-RPC 请求发现并调用工具？ |
+| Skills | Step 09 | 为什么只读取一个 SKILL.md？ |
+| 协作 | Step 10 | 规划、执行和评审分别能看到哪些消息？ |
+| 守卫 | Step 11 | 如何中断还在等待的模型请求和工具调用？ |
+| 工作流 | Step 12 | 如何挂起申请并在下一轮核对审批编号？ |
 
-## 两种运行方式
+## 每节都是完整工程
 
-- **Web 三栏教学台**：运行 `npm start`，打开 `http://127.0.0.1:3099`，左侧选步骤、中间发消息看执行轨迹、右侧对照阅读教程和真实源码。
-- **命令行 CLI**：运行 `npm run cli -- run step03 "北京天气怎么样"`，或直接 `npm run cli` 进入交互模式。
-- **切换真实模型**：复制 `.env.example` 为 `.env`，填入任意 OpenAI 兼容接口（也可以直接指向你本机的 `llm-proxy-monitor`，一边跑 Agent 一边抓包看完整请求）。
+在「项目源码」切换文件。先读 `src/main.ts` 看启动和参数，再读 `src/agent.ts` 看一次请求。`src/mock.ts` 是本地模型替身，`src/model.ts` 是真实接口。每节有自己的 `package.json`、锁文件、`tsconfig.json`、`.env.example` 和教程，不引用父目录的代码。
+
+每个带引号的参数是一轮输入。输入能否跨轮保留，取决于会话函数保存了什么。`messages` 发给模型；`emit` 发给终端或教学台。打印一条事件并不会让模型自动记住它。
+
+复制本节 `.env.example` 为 `.env`，填入 `LLM_BASE_URL`、`LLM_MODEL`、`LLM_API_KEY`，即可使用 OpenAI 兼容接口。第 04 节还需要原生工具调用能力。真实请求可能产生费用，请用脱敏数据。切换模型不会把演示订单、MCP 内存服务或模拟审批变成真实业务系统。
+
+## 和 Pi、OpenClaw 对照阅读
+
+- [Pi 的 agent-loop.ts](https://github.com/earendil-works/pi/blob/main/packages/agent/src/agent-loop.ts)：找 `runLoop`、工具执行事件和工具结果消息。对照第 03、04、11 节，区分「给模型的数据」「给界面的事件」「终止执行的信号」。
+- [OpenClaw 的 system-prompt.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/system-prompt.ts)：看不同来源的上下文怎样分段组合，再对照第 02 节。
+- [OpenClaw 的技能提示词](https://github.com/openclaw/openclaw/blob/main/src/agents/system-prompt-skills.ts)：对照第 09 节，追踪从简短目录到实际说明书的过程。
+
+这里用小项目复现这些机制，没有依赖两个框架，也没有实现它们完整的模型适配、并发调度或权限体系。各节突出一个问题，不要求把前几节复制进来。
+
+## 一次运行全部课程
+
+在仓库根目录执行 `npm ci` 和 `npm start`，打开 `http://127.0.0.1:3099`，可以边对话边看轨迹。根目录使用自己的 `.env`，不会读取各节的私有配置。
+
+终端方式：在根目录执行 `npm run build`，再执行 `npm run cli -- run step05 "我叫阿瑞" "我喜欢咖啡" "我叫什么？"`。只运行 `npm run cli` 会进入交互模式，可用 `/step03` 切换课程、`/reset` 新建会话。

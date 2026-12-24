@@ -3,17 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "地道 TypeScript 智能体渐进教学工程（核心 12 步 + CLI + 三栏交互教学页 + Markdown 文档）",
+  "description": "12 个独立 TypeScript 智能体项目、交互教学台与中文教程",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/copy-skills.mjs",
     "typecheck": "tsc --noEmit",
-    "cli": "node dist/cli.js",
-    "web": "node dist/server.js",
+    "cli": "node dist/src/cli.js",
+    "web": "node dist/src/server.js",
     "start": "npm run build && npm run web",
-    "pages": "node scripts/build-pages.mjs"
+    "pages": "npm run build && node scripts/build-pages.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
