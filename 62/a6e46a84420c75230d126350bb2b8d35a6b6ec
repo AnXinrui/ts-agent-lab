@@ -1,0 +1,348 @@
+lessons/step04/src/model.ts
+  s_d8857c7ffd3d1c::t_d6f2165c09b83e 9
+  s_d8857c7ffd3d1c::t_e5d4c5a2f2e813 1-8,10-56
+lessons/step08/src/mock.ts
+  s_8e10e83248a638::t_efd6ea511ae162 1-27
+lessons/step08/README.md
+  s_8e10e83248a638::t_8f1dabd2d4aab9 1-61
+lessons/step04/src/tools.ts
+  s_d8857c7ffd3d1c::t_d5fb3b1d9d3762 1-62
+lessons/step12/src/mock.ts
+  s_68f3e783d8b394::t_e130d8c7db4ed8 1-17
+lessons/step01/src/main.ts
+  s_d8857c7ffd3d1c::t_72fb463d988eed 1-28
+lessons/step07/README.md
+  s_b25e7040e66ffb::t_86416016b6efd7 1-51
+lessons/step09/src/mock.ts
+  s_8e10e83248a638::t_a091ea128a6352 1-32
+tsconfig.json
+  s_d8857c7ffd3d1c::t_ec061b9acea473 9-10,17
+lessons/step05/README.md
+  s_b25e7040e66ffb::t_57cc1eba557029 7
+  s_b25e7040e66ffb::t_853976686ae7cd 1-6,8-50
+scripts/build-pages.mjs
+  s_d8857c7ffd3d1c::t_23e9f0c669c9cf 3-5,10-14,22-23,64-76,78,98-107,109-110,122,124,126,132,135,141,147-151,230-234,240-243,251-255,257-273,278-283,292-293,301-306
+  s_d8857c7ffd3d1c::t_3c6274b07aa9d6 157-160
+lessons/step10/src/mock.ts
+  s_68f3e783d8b394::t_c85d2af7a748ce 1-33
+src/llm/env.ts
+  s_d8857c7ffd3d1c::t_62b75fa9f7418c 1-3,6-10,13-15,18-19,21-25,29-30
+lessons/step10/src/agent.ts
+  s_68f3e783d8b394::t_cef3311bb9747d 1-47
+lessons/step01/src/mock.ts
+  s_d8857c7ffd3d1c::t_0c196b47c44caf 1-5
+lessons/step07/src/mock.ts
+  s_b25e7040e66ffb::t_72f95faa4b61e1 1-11
+lessons/step03/src/tools.ts
+  s_d8857c7ffd3d1c::t_25266c206bffc0 1-28
+lessons/step09/skills/weekly-report/SKILL.md
+  s_8e10e83248a638::t_3ddd769beea887 1-7
+lessons/step09/skills/ts-code-review/SKILL.md
+  s_8e10e83248a638::t_87a196b1570a30 1-7
+lessons/step09/src/agent.ts
+  s_8e10e83248a638::t_59cdfe48ed95b5 1-72
+lessons/step12/src/agent.ts
+  s_68f3e783d8b394::t_6acb6d0da088ba 1-81
+lessons/step05/src/agent.ts
+  s_b25e7040e66ffb::t_447d97d2a6e452 1-42
+lessons/step01/README.md
+  s_d8857c7ffd3d1c::t_c082e672160137 1-55
+lessons/step06/src/mock.ts
+  s_b25e7040e66ffb::t_acc8afd20e058d 1-31
+lessons/step05/src/mock.ts
+  s_b25e7040e66ffb::t_0ffcb0223fdec9 30,33
+  s_b25e7040e66ffb::t_05a5279bdfa158 18-19,29,31,34,37-40
+  s_b25e7040e66ffb::t_0c3530450a976b 1-17,20-28,32,35-36,41-46
+lessons/step11/README.md
+  s_68f3e783d8b394::t_b44c4b461d4966 1-2,4-6,8-27,29,31-70
+  s_68f3e783d8b394::t_fcee126d71fcc6 3,7,28,30
+lessons/step08/src/mcp.ts
+  s_8e10e83248a638::t_de57564d13c7c4 1-4,8-38,40-66
+  s_8e10e83248a638::t_d9c036aa2c16d3 5-7,39
+lessons/step02/src/mock.ts
+  s_d8857c7ffd3d1c::t_c4b4dae4db8eb4 1-14
+lessons/step03/src/agent.ts
+  s_d8857c7ffd3d1c::t_b62f5175bb64bf 1-50
+.github/workflows/pages.yml
+  s_d8857c7ffd3d1c::t_d01bc337f5adc7 28-29
+lessons/step06/src/agent.ts
+  s_b25e7040e66ffb::t_8a3a6cf2867920 1-48
+src/server.ts
+  s_d8857c7ffd3d1c::t_858b70652e792b 5-6,8,11,13-14,18-20,77-78,90,102-103,108,121,139,150
+lessons/step01/src/agent.ts
+  s_d8857c7ffd3d1c::t_43a55be5efd3d1 1-8
+lessons/step06/README.md
+  s_b25e7040e66ffb::t_e52be1ed868ed2 1-6,8-50
+  s_b25e7040e66ffb::t_cb7fddcaed16e0 7
+src/cli.ts
+  s_d8857c7ffd3d1c::t_32d98bc720b957 4,11,34,36,52-54,58,67-68,78-79,85,128,131
+lessons/step08/src/server.ts
+  s_8e10e83248a638::t_6fa5fd190b94f2 36,40,58-62
+  s_8e10e83248a638::t_e6380131d36396 1-35,37-39,41-57,63-67
+.env.example
+  s_d8857c7ffd3d1c::t_2a9793f3e34a6a 10
+lessons/step04/README.md
+  s_d8857c7ffd3d1c::t_e56421c8d3511f 1-41
+lessons/step04/src/agent.ts
+  s_d8857c7ffd3d1c::t_4666d98dffab4b 1-34
+lessons/step04/src/mock.ts
+  s_d8857c7ffd3d1c::t_f81e92ac827fa1 1-29
+lessons/step03/README.md
+  s_d8857c7ffd3d1c::t_ea71a2a93936fb 1-41
+docs/00-overview.md
+  s_d8857c7ffd3d1c::t_641baea08f94a8 43
+  s_d8857c7ffd3d1c::t_5820ae9727fed9 1,3,5,7,9-12,14,16,18-31,33,35-42,44-53
+lessons/step02/src/agent.ts
+  s_d8857c7ffd3d1c::t_02857aaeb30888 1-21
+public/index.html
+  s_d8857c7ffd3d1c::t_f8933d53ce82c8 586-593,657,702,919,921,938,942,945,948-963,988,1026,1043-1045
+  s_d8857c7ffd3d1c::t_bf0af67c966bbe 781
+lessons/step01/src/model.ts
+  s_d8857c7ffd3d1c::t_3bb000ecab2282 1-39
+lessons/step12/README.md
+  s_68f3e783d8b394::t_78545273902eb8 1-58
+lessons/step09/skills/sql-review/SKILL.md
+  s_8e10e83248a638::t_ced9293c616178 1-7
+lessons/step02/README.md
+  s_d8857c7ffd3d1c::t_c6c1e2c3885e25 1-35
+lessons/step11/src/mock.ts
+  s_68f3e783d8b394::t_e1b48a81e34306 1-33
+lessons/step10/README.md
+  s_68f3e783d8b394::t_85bf31ac88c566 1-6,8-44
+  s_68f3e783d8b394::t_90d94fbc516671 7
+scripts/copy-skills.mjs
+  s_d8857c7ffd3d1c::t_5f0b23b85ff9d7 1-7
+lessons/step08/src/agent.ts
+  s_8e10e83248a638::t_851dced833b48e 1-79
+package.json
+  s_d8857c7ffd3d1c::t_a0bcd4d0c20168 6,8,10-11,13,16
+lessons/step03/src/mock.ts
+  s_d8857c7ffd3d1c::t_5c5ed51f531e82 1-17
+lessons/step09/README.md
+  s_8e10e83248a638::t_a3f11a9f87d0fa 1-66
+src/course-files.ts
+  s_d8857c7ffd3d1c::t_65c60cc969781b 1-42
+lessons/step11/src/agent.ts
+  s_68f3e783d8b394::t_0543aaa2a75010 1-94
+lessons/step07/src/agent.ts
+  s_b25e7040e66ffb::t_b59cb26620e734 1-13,15-34,36-91
+  s_b25e7040e66ffb::t_4fc84cfcf31f28 14,35
+archive/v1/docs/00-overview.md
+  s_4a60cd9910e753::t_0819dc0866aa91 1-37
+lessons/step01/.env.example
+  s_d8857c7ffd3d1c::t_dded8fb96122e6 1-6
+lessons/step01/.gitignore
+  s_d8857c7ffd3d1c::t_c087af832e80ba 1-6
+lessons/step01/package-lock.json
+  s_d8857c7ffd3d1c::t_7a57088382cefa 1-50
+lessons/step01/package.json
+  s_d8857c7ffd3d1c::t_de7ec33062b77c 1-19
+lessons/step01/tsconfig.json
+  s_d8857c7ffd3d1c::t_801f7ab58b0bac 1-14
+lessons/step02/.env.example
+  s_d8857c7ffd3d1c::t_14b9bc1676d7e7 1-6
+lessons/step02/.gitignore
+  s_d8857c7ffd3d1c::t_7716d8196c0fb5 1-6
+lessons/step02/package-lock.json
+  s_d8857c7ffd3d1c::t_10e12a11d5bcf9 1-50
+lessons/step02/package.json
+  s_d8857c7ffd3d1c::t_ee38305c3707b9 1-19
+lessons/step02/src/main.ts
+  s_d8857c7ffd3d1c::t_4f84d21f703c46 1-28
+lessons/step02/src/model.ts
+  s_d8857c7ffd3d1c::t_6ec1258992c027 1-39
+lessons/step02/tsconfig.json
+  s_d8857c7ffd3d1c::t_2cbbe99f10f770 1-14
+lessons/step03/.env.example
+  s_d8857c7ffd3d1c::t_7a4b40fedae2d8 1-6
+lessons/step03/.gitignore
+  s_d8857c7ffd3d1c::t_dcd17af3d2da32 1-6
+lessons/step03/package-lock.json
+  s_d8857c7ffd3d1c::t_303b87d3c2d826 1-50
+lessons/step03/package.json
+  s_d8857c7ffd3d1c::t_f8d7d85b4a3797 1-19
+lessons/step03/src/main.ts
+  s_d8857c7ffd3d1c::t_a835bbb0d0d7ce 1-28
+lessons/step03/src/model.ts
+  s_d8857c7ffd3d1c::t_53c0e0a72617f4 1-39
+lessons/step03/tsconfig.json
+  s_d8857c7ffd3d1c::t_6a2ff4cefc6089 1-14
+lessons/step04/.env.example
+  s_d8857c7ffd3d1c::t_2bd7f139fc4111 1-6
+lessons/step04/.gitignore
+  s_d8857c7ffd3d1c::t_2b7c3669311a1f 1-6
+lessons/step04/package-lock.json
+  s_d8857c7ffd3d1c::t_ba40a924f413cf 1-50
+lessons/step04/package.json
+  s_d8857c7ffd3d1c::t_9cdfdcd54b62d7 1-19
+lessons/step04/src/main.ts
+  s_d8857c7ffd3d1c::t_e346f7a3ef60ed 1-28
+lessons/step04/tsconfig.json
+  s_d8857c7ffd3d1c::t_d3457796c4f967 1-14
+lessons/step05/.env.example
+  s_d8857c7ffd3d1c::t_801ec4882fecb0 1-6
+lessons/step05/.gitignore
+  s_d8857c7ffd3d1c::t_dde713762e72c6 1-6
+lessons/step05/package-lock.json
+  s_d8857c7ffd3d1c::t_6262afd552d4f7 1-50
+lessons/step05/package.json
+  s_d8857c7ffd3d1c::t_b4a0f3b48ffd2f 1-19
+lessons/step05/src/main.ts
+  s_d8857c7ffd3d1c::t_7bebf2e5a0413c 1-28
+lessons/step05/src/model.ts
+  s_d8857c7ffd3d1c::t_10cd05c574cfad 1-39
+lessons/step05/tsconfig.json
+  s_d8857c7ffd3d1c::t_962fba0e4ee829 1-14
+lessons/step06/.env.example
+  s_d8857c7ffd3d1c::t_9e316f92d36f13 1-6
+lessons/step06/.gitignore
+  s_d8857c7ffd3d1c::t_2112efdef8b80a 1-6
+lessons/step06/package-lock.json
+  s_d8857c7ffd3d1c::t_659d47516d3962 1-50
+lessons/step06/package.json
+  s_d8857c7ffd3d1c::t_4fc74af96fb3c8 1-19
+lessons/step06/src/main.ts
+  s_d8857c7ffd3d1c::t_5e8cac7023a89f 1-28
+lessons/step06/src/model.ts
+  s_d8857c7ffd3d1c::t_6b22c7c728c7d7 1-39
+lessons/step06/tsconfig.json
+  s_d8857c7ffd3d1c::t_33dea49036289d 1-14
+lessons/step07/.env.example
+  s_d8857c7ffd3d1c::t_0f47845b460001 1-6
+lessons/step07/.gitignore
+  s_d8857c7ffd3d1c::t_c41cccd024531b 1-6
+lessons/step07/package-lock.json
+  s_d8857c7ffd3d1c::t_ab8144a47b0df0 1-50
+lessons/step07/package.json
+  s_d8857c7ffd3d1c::t_505e40bf70a662 1-19
+lessons/step07/src/main.ts
+  s_d8857c7ffd3d1c::t_39834d308dacab 1-28
+lessons/step07/src/model.ts
+  s_d8857c7ffd3d1c::t_9343259aaa1c38 1-39
+lessons/step07/tsconfig.json
+  s_d8857c7ffd3d1c::t_fe6c16b23b0268 1-14
+lessons/step08/.env.example
+  s_d8857c7ffd3d1c::t_ceca850ba90ba2 1-6
+lessons/step08/.gitignore
+  s_d8857c7ffd3d1c::t_bf1ccdf55d8bd1 1-6
+lessons/step08/package-lock.json
+  s_d8857c7ffd3d1c::t_d3b53bcf003b5c 1-50
+lessons/step08/package.json
+  s_d8857c7ffd3d1c::t_58a5fc4a90eb13 1-19
+lessons/step08/src/main.ts
+  s_d8857c7ffd3d1c::t_fe166ff754062a 1-28
+lessons/step08/src/model.ts
+  s_d8857c7ffd3d1c::t_4d1a24178cb4e1 1-39
+lessons/step08/tsconfig.json
+  s_d8857c7ffd3d1c::t_fcfc6f8b03da77 1-14
+lessons/step09/.env.example
+  s_d8857c7ffd3d1c::t_3bae721b8578b3 1-6
+lessons/step09/.gitignore
+  s_d8857c7ffd3d1c::t_9339586a95ab9b 1-6
+lessons/step09/package-lock.json
+  s_d8857c7ffd3d1c::t_12c79b2d16279b 1-50
+lessons/step09/package.json
+  s_d8857c7ffd3d1c::t_7fbd362503b92f 1-19
+lessons/step09/src/main.ts
+  s_d8857c7ffd3d1c::t_27a52601fbf61d 1-28
+lessons/step09/src/model.ts
+  s_d8857c7ffd3d1c::t_0ccfb7def79229 1-39
+lessons/step09/tsconfig.json
+  s_d8857c7ffd3d1c::t_1401fca31a23bd 1-14
+lessons/step10/.env.example
+  s_d8857c7ffd3d1c::t_cf13bf4c297007 1-6
+lessons/step10/.gitignore
+  s_d8857c7ffd3d1c::t_581334fe57cb2f 1-6
+lessons/step10/package-lock.json
+  s_d8857c7ffd3d1c::t_bad138c536e422 1-50
+lessons/step10/package.json
+  s_d8857c7ffd3d1c::t_f1b8db741cad65 1-19
+lessons/step10/src/main.ts
+  s_d8857c7ffd3d1c::t_3e007043772c58 1-28
+lessons/step10/src/model.ts
+  s_d8857c7ffd3d1c::t_4f19cac69c08e5 1-39
+lessons/step10/tsconfig.json
+  s_d8857c7ffd3d1c::t_7f4ff875ecc68e 1-14
+lessons/step11/.env.example
+  s_d8857c7ffd3d1c::t_57a8a9fa938d14 1-6
+lessons/step11/.gitignore
+  s_d8857c7ffd3d1c::t_f18577b017c93c 1-6
+lessons/step11/package-lock.json
+  s_d8857c7ffd3d1c::t_628009b31833e0 1-50
+lessons/step11/package.json
+  s_d8857c7ffd3d1c::t_586646886bc691 1-19
+lessons/step11/src/main.ts
+  s_d8857c7ffd3d1c::t_f91560b62749b4 1-28
+lessons/step11/src/model.ts
+  s_d8857c7ffd3d1c::t_c7b779b94459a9 1-39
+lessons/step11/tsconfig.json
+  s_d8857c7ffd3d1c::t_e171f8c4077167 1-14
+lessons/step12/.env.example
+  s_d8857c7ffd3d1c::t_4e814e1ab7c0f1 1-6
+lessons/step12/.gitignore
+  s_d8857c7ffd3d1c::t_22273674d7c824 1-6
+lessons/step12/package-lock.json
+  s_d8857c7ffd3d1c::t_d813bc4611f0b8 1-50
+lessons/step12/package.json
+  s_d8857c7ffd3d1c::t_f32aed8dda65ba 1-19
+lessons/step12/src/main.ts
+  s_d8857c7ffd3d1c::t_723344be391436 1-28
+lessons/step12/src/model.ts
+  s_d8857c7ffd3d1c::t_4dcf964603549a 1-39
+lessons/step12/tsconfig.json
+  s_d8857c7ffd3d1c::t_624ce61de403cb 1-14
+src/catalog.ts
+  s_d8857c7ffd3d1c::t_a7955442976ef1 1-144
+archive/v1/src/llm/env.ts
+  s_d8857c7ffd3d1c::t_8533a3ed432599 1-57
+package-lock.json
+  s_d8857c7ffd3d1c::t_3f2a701e0b4e2f 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62a6e46a84420c75230d126350bb2b8d35a6b6ec",
+  "prompts": {},
+  "sessions": {
+    "s_4a60cd9910e753": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "acb253b4-6611-42bf-a736-de6377a2d473",
+        "model": "grok-4.7"
+      },
+      "human_author": "xinrui.an <xinrui.an01@lkcoffee.com>"
+    },
+    "s_68f3e783d8b394": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "005041ea-06dc-4079-8276-2394e2d0eab4",
+        "model": "gpt-6.3-astra-high"
+      },
+      "human_author": "xinrui.an <xinrui.an01@lkcoffee.com>"
+    },
+    "s_8e10e83248a638": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "0d27e60a-fdd9-4bc9-8f93-e589d9f2d3a9",
+        "model": "gpt-6.3-astra-high"
+      },
+      "human_author": "xinrui.an <xinrui.an01@lkcoffee.com>"
+    },
+    "s_b25e7040e66ffb": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c03e0c66-2902-4135-b2a5-03139a0a34cb",
+        "model": "gpt-6.3-astra-high"
+      },
+      "human_author": "xinrui.an <xinrui.an01@lkcoffee.com>"
+    },
+    "s_d8857c7ffd3d1c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "88d8ae9a-ffed-449b-9e2e-ec695fe72d5a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "xinrui.an <xinrui.an01@lkcoffee.com>"
+    }
+  }
+}
